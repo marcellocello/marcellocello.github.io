@@ -1,0 +1,22 @@
+{
+  "data": [
+    {
+      "name": "Mohammad Hanifah Nur Shafrudin",
+      "role_before": "Chief Technology Officer at Caliana Indonesia",
+      "role_after": "Chief Technology Officer at Elindrainc",
+      "message": "Cello is one of the most detail-oriented and critical thinkers I’ve worked with. Whenever we had special cases—whether large-scale projects or rapid prototyping—he was always my go-to person because he consistently exceeded expectations ahead of schedule. His technical track record speaks for itself, from handling the backend of a video conferencing app with 30,000 concurrent users to managing the backend of Pertamina’s Subsidi Tepat platform serving nationwide users and major enterprises. Beyond tech, he excels in team leadership and management. He works with strong ISO-aligned discipline, turning workflows into clear SOPs for the team to follow, while staying agile enough to adapt those processes as the business evolves."
+    },
+    {
+      "name": "Alfarrel Indrawan",
+      "role_before": "Head of Engineer at Caliana Indonesia",
+      "role_after": "Head of Engineer at Caliana Indonesia",
+      "message": "Marcello demonstrates exceptional capability in managing the entire software lifecycle, encompassing analysis, development, deployment, and system maintenance. He consistently exhibits strong problem-solving abilities and sound technical judgment, delivering prompt and effective solutions. Furthermore, he effectively guides his team and maintains seamless coordination to ensure all project objectives are met on schedule."
+    },
+    {
+      "name": "Dika Adi Setiawan",
+      "role_before": "Project Manager at Caliana Indonesia",
+      "role_after": "Project Manager at Caliana Indonesia",
+      "message": "Together with Marcello, I collaborated on dozens of enterprise and government projects, each involving teams of 6 to 15 people. Marcello adapts seamlessly to evolving team dynamics, demonstrates decisive leadership, effectively aligns stakeholders with the engineering team, and readily steps in directly to keep deliverables on track with project requirements and timelines."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Industrial AI on-premise surveillance diagram">
+  <rect width="640" height="400" fill="#16202B"/>
+  <rect x="34" y="42" width="572" height="296" fill="none" stroke="#F2B705" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="52" y="68" fill="#F2B705" font-family="sans-serif" font-size="12" font-weight="700">ON-PREMISE FACTORY NETWORK BOUNDARY</text>
+
+  <rect x="58" y="106" width="136" height="172" fill="#1E2A38" stroke="#E9EDF0" stroke-opacity="0.5" stroke-width="1.5"/>
+  <text x="76" y="138" fill="#E9EDF0" font-family="sans-serif" font-size="14" font-weight="600">Live CCTV</text>
+  <text x="76" y="158" fill="#E9EDF0" font-family="sans-serif" font-size="14" font-weight="600">Feeds</text>
+  <rect x="76" y="182" width="98" height="24" fill="#2A3848"/>
+  <rect x="76" y="214" width="98" height="24" fill="#2A3848"/>
+  <rect x="76" y="246" width="98" height="18" fill="#2A3848"/>
+
+  <rect x="242" y="106" width="164" height="172" fill="#2443D6" stroke="#7C93FF" stroke-width="1.5"/>
+  <text x="262" y="142" fill="#FFFFFF" font-family="sans-serif" font-size="15" font-weight="700">AI Compliance</text>
+  <text x="262" y="164" fill="#FFFFFF" font-family="sans-serif" font-size="15" font-weight="700">Pipeline</text>
+  <text x="262" y="198" fill="#E9EDF0" font-family="sans-serif" font-size="12">Automated checks</text>
+  <text x="262" y="220" fill="#E9EDF0" font-family="sans-serif" font-size="12">Replacing manual</text>
+  <text x="262" y="240" fill="#E9EDF0" font-family="sans-serif" font-size="12">floor inspection</text>
+
+  <rect x="454" y="106" width="128" height="78" fill="#1E2A38" stroke="#7C93FF" stroke-width="1.5"/>
+  <text x="470" y="138" fill="#E9EDF0" font-family="sans-serif" font-size="13" font-weight="600">Check Events</text>
+  <text x="470" y="160" fill="#A9B5C2" font-family="sans-serif" font-size="12">Structured log</text>
+
+  <rect x="454" y="200" width="128" height="78" fill="#1E2A38" stroke="#F2B705" stroke-width="1.5"/>
+  <circle cx="472" cy="226" r="5" fill="#F2B705"/>
+  <text x="486" y="230" fill="#E9EDF0" font-family="sans-serif" font-size="13" font-weight="600">Supervisors</text>
+  <text x="470" y="254" fill="#A9B5C2" font-family="sans-serif" font-size="12">Exception review</text>
+
+  <g fill="none" stroke="#E9EDF0" stroke-width="2">
+    <line x1="194" y1="192" x2="242" y2="192"/>
+    <path d="M406 164 L430 164 L430 144 L454 144"/>
+    <path d="M406 218 L430 218 L430 238 L454 238"/>
+  </g>
+  <text x="34" y="370" fill="#A9B5C2" font-family="sans-serif" font-size="12">Wire manufacturer · On-premise deployment · POC to UAT &amp; training</text>
+</svg>
