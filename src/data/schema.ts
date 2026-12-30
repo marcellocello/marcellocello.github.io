@@ -154,6 +154,14 @@ export const portfolioSchema = z.object({
       z.object({
         name: z.string().min(1),
         platforms: z.string().min(1),
+        links: z
+          .array(
+            z.object({
+              store: z.enum(["play", "appstore"]),
+              url: z.string().url(),
+            }),
+          )
+          .optional(),
       }),
     ),
   }),

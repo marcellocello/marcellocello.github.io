@@ -266,7 +266,8 @@ const rawPortfolioData: PortfolioData = {
         "Ship cross-platform Flutter apps and Electron kiosk software integrated directly with physical sensors, scanners, printers, face recognition, and license plate recognition.",
       layerNote:
         "Device SDK adapters separate unreliable field peripherals from UI state and store-compliant release pipelines.",
-      proof: "Released 10 mobile apps (6 Google Play, 4 App Store) with 100% release compliance.",
+      proof:
+        "Shipped 10+ mobile apps on Android and iOS across public stores and private deployments, with 100% release compliance.",
       nodes: [
         { id: "peripherals", label: "Field Hardware", sublabel: "LPR · thermal · scanner" },
         { id: "adapter", label: "Device Adapter", sublabel: "Camera · badge printer" },
@@ -311,7 +312,7 @@ const rawPortfolioData: PortfolioData = {
         company: "PT Data Nusantara Adhikarya (Caliana Indonesia)",
         period: "May 2020 – Jan 2024",
         highlights: [
-          "Built and released 10 mobile apps on Google Play (6) and Apple App Store (4) using Flutter, Dart, and GetX, including Caliana Clockwise and Banggai Digital Service.",
+          "Built and shipped 10+ mobile apps with Flutter, Dart, and GetX across Android and iOS, including public releases on Google Play and Apple App Store plus private/internal apps such as Caliana Clockwise, MyZetta, and Banggai Digital Service.",
           "Built mobile apps and Electron kiosk software for event and visitor management used in Jakarta and Surabaya.",
           "Specialized in external hardware integration: webcam, thermal sensor, badge printer, kiosk device, QR/barcode scanner, face recognition, and license plate recognition (LPR).",
           "Managed full store release lifecycle with 100% compliance, including government developer account registration.",
@@ -426,13 +427,92 @@ const rawPortfolioData: PortfolioData = {
       { name: "Microsoft Technology Associate: HTML5", issuer: "Microsoft", date: "May 2017" },
     ],
     mobileApps: [
-      { name: "Caliana Clockwise", platforms: "Android, iOS" },
-      { name: "Caliana Access Control System", platforms: "Android" },
-      { name: "Caliana Device", platforms: "Android" },
-      { name: "Zetta / MyZetta", platforms: "Android, iOS" },
-      { name: "Banggai Digital Service", platforms: "Android, iOS" },
-      { name: "Banggai Rapid Responder", platforms: "Android" },
-      { name: "MyCaliana Operator", platforms: "iOS" },
+      {
+        name: "Caliana Clockwise",
+        platforms: "Android, iOS",
+        links: [
+          {
+            store: "play",
+            url: "https://play.google.com/store/apps/details?id=id.caliana.clockwise",
+          },
+          {
+            store: "appstore",
+            url: "https://apps.apple.com/id/app/caliana-clockwise/id6446073722",
+          },
+        ],
+      },
+      {
+        name: "Caliana Access Control System",
+        platforms: "Android",
+        links: [
+          {
+            store: "play",
+            url: "https://play.google.com/store/apps/details?id=id.caliana.door_access",
+          },
+        ],
+      },
+      {
+        name: "Caliana Mini Kiosk",
+        platforms: "Android",
+        links: [
+          {
+            store: "play",
+            url: "https://play.google.com/store/apps/details?id=id.dna.caliana_device",
+          },
+        ],
+      },
+      {
+        name: "Zetta / MyZetta",
+        platforms: "Android, iOS",
+        links: [
+          {
+            store: "play",
+            url: "https://play.google.com/store/apps/details?id=id.caliana.zetta",
+          },
+          {
+            store: "appstore",
+            url: "https://apps.apple.com/id/app/myzetta/id6740265889",
+          },
+        ],
+      },
+      {
+        name: "Banggai Digital Service",
+        platforms: "Android, iOS",
+        links: [
+          {
+            store: "play",
+            url: "https://play.google.com/store/apps/details?id=id.caliana.digitalServiceBanggai",
+          },
+          {
+            store: "appstore",
+            url: "https://apps.apple.com/id/app/banggai-digital-service/id6754150070",
+          },
+        ],
+      },
+      {
+        name: "Banggai Rapid Responder",
+        platforms: "Android",
+        links: [
+          {
+            store: "play",
+            url: "https://play.google.com/store/apps/details?id=id.caliana.rapidResponderBanggai",
+          },
+        ],
+      },
+      {
+        name: "MyCaliana - Operator",
+        platforms: "Android, iOS",
+        links: [
+          {
+            store: "play",
+            url: "https://play.google.com/store/apps/details?id=id.caliana.operator",
+          },
+          {
+            store: "appstore",
+            url: "https://apps.apple.com/id/app/mycaliana-operator/id6472122433",
+          },
+        ],
+      },
     ],
   },
   recommendations: recommendationsFromJson,
