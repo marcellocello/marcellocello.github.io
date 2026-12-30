@@ -501,12 +501,8 @@ const rawPortfolioData: PortfolioData = {
       },
       {
         name: "MyCaliana - Operator",
-        platforms: "Android, iOS",
+        platforms: "iOS",
         links: [
-          {
-            store: "play",
-            url: "https://play.google.com/store/apps/details?id=id.caliana.operator",
-          },
           {
             store: "appstore",
             url: "https://apps.apple.com/id/app/mycaliana-operator/id6472122433",
