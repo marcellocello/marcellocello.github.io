@@ -509,6 +509,21 @@ const rawPortfolioData: PortfolioData = {
           },
         ],
       },
+      {
+        name: "Ampera Hub",
+        platforms: "Android, iOS",
+        context: "Command Center Palembang",
+        links: [
+          {
+            store: "play",
+            url: "https://play.google.com/store/apps/details?id=com.hallopalembang",
+          },
+          {
+            store: "appstore",
+            url: "https://apps.apple.com/mo/app/ampera-hub/id6745464056",
+          },
+        ],
+      },
     ],
   },
   recommendations: recommendationsFromJson,

@@ -258,6 +258,7 @@ export function ExperienceStack() {
                       <span className="block font-medium">{app.name}</span>
                       <span className="block text-xs text-[var(--muted)]">
                         {app.platforms}
+                        {app.context ? ` · ${app.context}` : ""}
                       </span>
                     </span>
                     <span className="flex flex-wrap items-center gap-2">
@@ -294,7 +295,7 @@ export function ExperienceStack() {
                 ))}
               </ul>
               <p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">
-                Store links cover public releases. Additional client apps are private/internal and not listed on Google Play or the App Store.
+                Store links cover public releases and apps in store review. Additional client apps are private/internal and not listed on Google Play or the App Store.
               </p>
             </details>
 

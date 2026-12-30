@@ -154,6 +154,7 @@ export const portfolioSchema = z.object({
       z.object({
         name: z.string().min(1),
         platforms: z.string().min(1),
+        context: z.string().min(1).optional(),
         links: z
           .array(
             z.object({
