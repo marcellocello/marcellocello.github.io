@@ -28,6 +28,7 @@ export function SelectedWork() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [sourceRect, setSourceRect] = useState<DOMRect | null>(null);
   const [hoveredProject, setHoveredProject] = useState<CaseStudy | null>(null);
+  const [activeCardId, setActiveCardId] = useState<string | null>(null);
   const [canHover, setCanHover] = useState(false);
 
   const previewRef = useRef<HTMLDivElement>(null);
@@ -71,6 +72,7 @@ export function SelectedWork() {
     lastTriggerIdRef.current = project.id;
     setSourceRect(buttonEl ? buttonEl.getBoundingClientRect() : null);
     setHoveredProject(null);
+    setActiveCardId(null);
     setActiveIndex(index);
     setCaseHash(project.id);
   };
@@ -122,12 +124,11 @@ export function SelectedWork() {
       <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
         <div className="reveal max-w-2xl">
           <h2 className="font-display text-4xl font-bold leading-[1.08] text-[var(--fg)] sm:text-5xl">
-            Work in production
+            Work Projects
           </h2>
           <p className="mt-3 text-lg leading-relaxed text-[var(--muted)]">
-            Systems I&apos;ve shipped for regional governments, utility sites, and a wire
-            manufacturer. Each case study covers the constraints, the architecture calls, and
-            what went live.
+            A system that I have launched for a local government, utility sites, enterprise
+            company, manufacturing company, and more.
           </p>
         </div>
 
@@ -139,6 +140,7 @@ export function SelectedWork() {
                 onPointerEnter={(event) => {
                   if (canHover && event.pointerType === "mouse") {
                     setHoveredProject(project);
+                    setActiveCardId(project.id);
                     movePreview(event);
                   }
                 }}
@@ -151,49 +153,62 @@ export function SelectedWork() {
                   setHoveredProject((current) =>
                     current?.id === project.id ? null : current,
                   );
+                  setActiveCardId((current) =>
+                    current === project.id ? null : current,
+                  );
                 }}
+                onFocus={() => setActiveCardId(project.id)}
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                    setActiveCardId((current) =>
+                      current === project.id ? null : current,
+                    );
+                  }
+                }}
+                data-dimmed={
+                  activeCardId && activeCardId !== project.id ? "true" : undefined
+                }
                 className="card-surface spot-card group flex h-full flex-col justify-between"
               >
                 <div className="flex flex-1 flex-col p-6">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="font-display text-2xl font-bold text-[var(--fg)]">
-                      {project.domain}
-                    </h3>
-                    <span className="text-sm font-medium text-[var(--muted)]">
-                      {project.period}
-                    </span>
-                  </div>
-
-                  <p className="mt-1 text-base font-semibold text-[var(--accent)]">
-                    {project.title}
+                  <p className="text-xs font-semibold text-[var(--accent)]">
+                    {project.domain}
                   </p>
-                  <p className="mt-1 text-sm text-[var(--muted)]">
+                  <h3 className="mt-1 font-display text-2xl font-bold leading-tight text-[var(--fg)]">
+                    {project.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-snug text-[var(--muted)]">
                     {project.clientContext}
                   </p>
 
-                  <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-[var(--fg)]">
-                    {project.summary}
-                  </p>
-
-                  <dl className="mt-6 space-y-2.5 border-t border-[var(--line)] pt-5">
-                    {project.metrics.map((metric) => (
+                  <dl className="mt-5 space-y-2 border-y border-[var(--line)] py-4">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <dt className="text-xs font-semibold text-[var(--muted)]">
+                        {project.metrics[0].label}
+                      </dt>
+                      <dd className="shrink-0 text-right font-display text-2xl font-bold leading-none text-[var(--fg)]">
+                        {project.metrics[0].value}
+                      </dd>
+                    </div>
+                    {project.metrics.slice(1).map((metric) => (
                       <div
                         key={metric.label}
                         className="flex items-baseline justify-between gap-4"
                       >
                         <dt className="text-sm text-[var(--muted)]">{metric.label}</dt>
-                        <dd className="shrink-0 text-right font-display text-lg font-bold text-[var(--fg)]">
+                        <dd className="shrink-0 text-right text-sm font-semibold text-[var(--fg)]">
                           {metric.value}
                         </dd>
                       </div>
                     ))}
                   </dl>
+
+                  <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-[var(--fg)]">
+                    {project.summary}
+                  </p>
                 </div>
 
-                <div className="card-footer flex flex-wrap items-center justify-between gap-3 px-6 py-4">
-                  <p className="text-xs font-medium text-[var(--muted)]">
-                    {project.stack.slice(0, 4).join(" · ")}
-                  </p>
+                <div className="card-footer flex items-center justify-end px-6 py-4">
                   <button
                     ref={(node) => {
                       triggerRefs.current[project.id] = node;

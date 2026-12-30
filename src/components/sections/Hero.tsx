@@ -1,4 +1,4 @@
-import { EncryptionLab } from "@/components/sections/EncryptionLab";
+import { SystemLandscape } from "@/components/sections/SystemLandscape";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { portfolioData } from "@/data/portfolio";
 
@@ -82,14 +82,14 @@ export function Hero() {
 
       <div className="relative z-10 mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-24">
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="hero-enter min-w-0 lg:col-span-7">
+          <div className="hero-enter min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-1 xl:col-span-6 xl:row-span-2">
             <h1
               id="main-heading"
               tabIndex={-1}
               className="hero-title font-display text-[2.6rem] font-bold leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-[4.35rem]"
             >
               {profile.name}
-              <span className="hero-role mt-3 block text-xl font-semibold leading-snug tracking-tight sm:text-2xl lg:text-[1.7rem]">
+              <span className="hero-role mt-3 block text-xl font-semibold leading-snug tracking-tight sm:text-2xl lg:text-[1.7rem] xl:text-[1.5rem]">
                 {profile.headline}
               </span>
             </h1>
@@ -117,31 +117,32 @@ export function Hero() {
               </a>
             </div>
 
-            <dl className="card-surface mt-12 grid gap-6 p-6 sm:grid-cols-3 sm:gap-4 sm:p-6">
-              {heroMetrics.map((metric) => (
-                <div
-                  key={metric.label}
-                  className="flex min-w-0 flex-col space-y-1 sm:border-l sm:border-[var(--line)] sm:pl-4 sm:first:border-l-0 sm:first:pl-0"
-                >
-                  <dt className="text-sm font-semibold text-[var(--fg)]">
-                    {metric.label}
-                  </dt>
-                  <dd className="stat-value order-first pb-1 font-display text-4xl font-bold leading-none tracking-tight sm:text-[1.85rem] lg:text-[2rem]">
-                    {metric.value}
-                  </dd>
-                  <dd className="pt-0.5 text-sm leading-snug text-[var(--muted)]">
-                    {metric.detail}
-                  </dd>
-                </div>
-              ))}
-            </dl>
           </div>
 
+          <dl className="hero-enter card-surface min-w-0 grid gap-6 p-6 sm:grid-cols-3 sm:gap-4 lg:col-span-7 lg:col-start-1 lg:row-start-2 xl:col-span-6 xl:col-start-7 xl:row-start-2">
+            {heroMetrics.map((metric) => (
+              <div
+                key={metric.label}
+                className="flex min-w-0 flex-col space-y-1 sm:border-l sm:border-[var(--line)] sm:pl-4 sm:first:border-l-0 sm:first:pl-0"
+              >
+                <dt className="text-sm font-semibold text-[var(--fg)]">
+                  {metric.label}
+                </dt>
+                <dd className="stat-value order-first pb-1 font-display text-4xl font-bold leading-none tracking-tight sm:text-[1.85rem] lg:text-[2rem] xl:text-[1.7rem]">
+                  {metric.value}
+                </dd>
+                <dd className="pt-0.5 text-sm leading-snug text-[var(--muted)]">
+                  {metric.detail}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
           <div
-            className="hero-enter min-w-0 lg:col-span-5"
+            className="hero-enter min-w-0 lg:col-span-5 lg:col-start-8 lg:row-start-1 xl:col-span-6 xl:col-start-7"
             style={{ animationDelay: "120ms" }}
           >
-            <EncryptionLab />
+            <SystemLandscape />
           </div>
         </div>
       </div>

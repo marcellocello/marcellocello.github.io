@@ -37,7 +37,7 @@ const rawPortfolioData: PortfolioData = {
     location: "Bogor, Indonesia",
     experienceSpan: "9+ years",
     valueProposition:
-      "I take client requirements from discovery and architecture design through POC, UAT, and production launch — leading cross-functional teams across backend services, mobile apps, hardware integrations, and ISO-audited environments.",
+      "I ship production systems for governments and enterprises: regional command centers, access control platforms, and on-premise AI. I lead cross-functional teams from architecture through live rollout.",
     cvPath: env.cvPath,
     cvFilename: env.cvFilename,
   },
@@ -74,15 +74,6 @@ const rawPortfolioData: PortfolioData = {
       detail: "Led ISO 9001 (Guardian) and ISO/IEC 27001 (Bureau Veritas) audits.",
     },
   ],
-  encryptionLab: {
-    heading: "Try hybrid encryption in the browser",
-    description:
-      "Type a short message to watch it seal with AES-256-GCM, wrap its session key with RSA-OAEP-2048, travel from client to server, and decrypt back to plaintext locally.",
-    defaultMessage: "Verify ISO/IEC 27001 payload integrity.",
-    inputLabel: "Message to encrypt",
-    inputHint: "Runs locally via the Web Crypto API. Nothing leaves your browser.",
-    disclaimer: "Simulated client-to-server transport; real Web Crypto encryption.",
-  },
   skillsMarquee: [
     "Solution Architecture",
     "Node.js",
@@ -110,10 +101,11 @@ const rawPortfolioData: PortfolioData = {
       id: "smart-city",
       domain: "Smart City",
       title: "Regional Command Centers & Citizen Apps",
-      clientContext: "Banggai (Sulawesi Tengah) & Palembang (Sumatera Selatan)",
+      clientContext:
+        "Kabupaten Banggai (Sulawesi Tengah) & Kota Palembang (Sumatera Selatan)",
       period: "2020 – Present",
       summary:
-        "Led architecture, backend, and mobile delivery for two regional command centers plus public-service mobile applications for Kabupaten Banggai.",
+        "Two regional command centers live for Banggai and Palembang, plus Banggai citizen apps released on the App Store and Play Store.",
       stack: ["Flutter", "Dart", "GetX", "Node.js", "PostgreSQL", "App Store & Play Store"],
       previewImage: "/images/projects/smart-city.svg",
       previewAlt:
@@ -150,18 +142,19 @@ const rawPortfolioData: PortfolioData = {
       id: "enterprise-security",
       domain: "Enterprise Security",
       title: "One Stop Access, Visitor & ISO-Audited Systems",
-      clientContext: "4 utility sites · Caliana Indonesia (PT Data Nusantara Adhikarya)",
+      clientContext:
+        "Utility sites across Indonesia · Caliana Indonesia (PT Data Nusantara Adhikarya)",
       period: "Feb 2024 – Present",
       summary:
-        "Delivered an integrated visitor management, access door control, and AI surveillance suite across four utility sites while leading ISO 9001 and ISO/IEC 27001 audits.",
+        "Implemented AI-based visitor management, door access control, and surveillance systems across multiple sites in Indonesia, replacing manual guest logs with a digital check-in flow and an integrated gate system.",
       stack: ["Node.js", "Fastify", "PostgreSQL", "Electron Kiosk", "Hardware SDKs", "ISO/IEC 27001"],
       previewImage: "/images/projects/enterprise-security.svg",
       previewAlt:
         "Layered blueprint of an enterprise site access stack connecting badge printers, scanners, kiosks, access door control, and ISO audit logging.",
       metrics: [
-        { value: "4 sites", label: "Utility deployments" },
+        { value: "Multi-site", label: "Utility deployments across Indonesia" },
         { value: "100%", label: "ISO 9001 & 27001 compliance" },
-        { value: "4 parallel", label: "On-time project tracks" },
+        { value: "Integrated", label: "Visitor, access & gate control" },
       ],
       context:
         "Enterprise utility operators required tighter physical and digital control across visitor check-in, door access hardware, and surveillance — deployed across both on-premise and cloud environments. In parallel, the engineering organization needed formal process documentation and security controls ready for Guardian (ISO 9001) and Bureau Veritas (ISO/IEC 27001) external audits.",
@@ -193,7 +186,7 @@ const rawPortfolioData: PortfolioData = {
       clientContext: "Wire manufacturer · On-premise factory deployment",
       period: "Feb 2024 – Present",
       summary:
-        "Built an on-premise AI surveillance platform processing live CCTV feeds for automated compliance checks, replacing manual factory floor inspection.",
+        "Replaced manual factory-floor inspections with an on-site AI monitoring platform that turns live CCTV feeds into automated compliance checks, complete with alerts for non-compliance.",
       stack: ["On-Premise Infra", "Live CCTV Feeds", "AI Compliance", "Docker", "Backend APIs"],
       previewImage: "/images/projects/industrial-ai.svg",
       previewAlt:

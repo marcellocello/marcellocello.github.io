@@ -123,14 +123,6 @@ export const portfolioSchema = z.object({
   }),
   navigation: z.array(navItemSchema).min(3),
   heroMetrics: z.tuple([metricSchema, metricSchema, metricSchema]),
-  encryptionLab: z.object({
-    heading: z.string().min(1),
-    description: z.string().min(1),
-    defaultMessage: z.string().min(1),
-    inputLabel: z.string().min(1),
-    inputHint: z.string().min(1),
-    disclaimer: z.string().min(1),
-  }),
   skillsMarquee: z.array(z.string().min(1)).min(8),
   selectedWork: z.tuple([caseStudySchema, caseStudySchema, caseStudySchema]),
   coreExpertise: z.tuple([

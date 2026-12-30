@@ -6,6 +6,7 @@ import { Navbar } from "@/components/sections/Navbar";
 import { Recommendations } from "@/components/sections/Recommendations";
 import { SelectedWork } from "@/components/sections/SelectedWork";
 import { SkillsMarquee } from "@/components/sections/SkillsMarquee";
+import { BackToTop } from "@/components/ui/BackToTop";
 
 export default function HomePage() {
   return (
@@ -20,6 +21,7 @@ export default function HomePage() {
         <Recommendations />
       </main>
       <Footer />
+      <BackToTop />
     </>
   );
 }

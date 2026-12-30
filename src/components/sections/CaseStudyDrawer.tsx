@@ -191,6 +191,15 @@ export function CaseStudyDrawer({
 
               <section className="space-y-2">
                 <h3 className="font-display text-xl font-semibold text-[var(--fg)]">
+                  Outcome
+                </h3>
+                <p className="max-w-[65ch] text-base leading-relaxed text-[var(--fg)] sm:text-lg">
+                  {project.outcome}
+                </p>
+              </section>
+
+              <section className="space-y-2 border-t border-[var(--line)] pt-6">
+                <h3 className="font-display text-xl font-semibold text-[var(--fg)]">
                   Context
                 </h3>
                 <p className="max-w-[65ch] text-base leading-relaxed text-[var(--fg)]">
@@ -198,7 +207,7 @@ export function CaseStudyDrawer({
                 </p>
               </section>
 
-              <section className="space-y-4">
+              <section className="space-y-4 border-t border-[var(--line)] pt-6">
                 <h3 className="font-display text-xl font-semibold text-[var(--fg)]">
                   Architecture Decisions
                 </h3>
@@ -222,15 +231,6 @@ export function CaseStudyDrawer({
                     </li>
                   ))}
                 </ol>
-              </section>
-
-              <section className="space-y-2 border-t border-[var(--line)] pt-6">
-                <h3 className="font-display text-xl font-semibold text-[var(--fg)]">
-                  Outcome
-                </h3>
-                <p className="max-w-[65ch] text-base leading-relaxed text-[var(--fg)]">
-                  {project.outcome}
-                </p>
               </section>
 
               <div className="space-y-3 border-t border-[var(--line)] pt-5">
