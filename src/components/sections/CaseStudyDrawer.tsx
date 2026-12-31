@@ -141,7 +141,7 @@ export function CaseStudyDrawer({
                   {project.title}
                 </h2>
                 <p className="mt-1 text-sm text-[var(--muted)]">
-                  {project.clientContext} · {project.period}
+                  {project.clientContext}
                 </p>
               </div>
               <button
@@ -232,29 +232,6 @@ export function CaseStudyDrawer({
                   ))}
                 </ol>
               </section>
-
-              <div className="space-y-3 border-t border-[var(--line)] pt-5">
-                <p className="text-sm font-semibold text-[var(--fg)]">Stack</p>
-                <ul className="flex flex-wrap gap-2" role="list">
-                  {project.stack.map((item) => (
-                    <li
-                      key={item}
-                      className="soft-card rounded-full px-3 py-1 text-xs font-medium text-[var(--fg)]"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                {project.dataNote && (
-                  <p className="soft-card flex items-start gap-2 px-3.5 py-3 text-xs leading-relaxed text-[var(--muted)]">
-                    <span
-                      aria-hidden="true"
-                      className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[var(--status)]"
-                    />
-                    <span>Note: {project.dataNote}</span>
-                  </p>
-                )}
-              </div>
             </div>
 
             <div className="card-footer flex items-center justify-between gap-3 px-6 py-4 sm:px-8">

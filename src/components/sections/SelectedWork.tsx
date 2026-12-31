@@ -127,8 +127,8 @@ export function SelectedWork() {
             Work Projects
           </h2>
           <p className="mt-3 text-lg leading-relaxed text-[var(--muted)]">
-            A system that I have launched for a local government, utility sites, enterprise
-            company, manufacturing company, and more.
+            A system that I have launched for a local government, enterprise clients,
+            manufacturing company, and more.
           </p>
         </div>
 

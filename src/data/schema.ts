@@ -21,9 +21,7 @@ const caseStudySchema = z.object({
   domain: z.string().min(1),
   title: z.string().min(1),
   clientContext: z.string().min(1),
-  period: z.string().min(1),
   summary: z.string().min(1),
-  stack: z.array(z.string().min(1)).min(1),
   previewImage: z.string().min(1),
   previewAlt: z.string().min(1),
   metrics: z.tuple([projectMetricSchema, projectMetricSchema, projectMetricSchema]),
@@ -38,7 +36,6 @@ const caseStudySchema = z.object({
     .min(2),
   outcome: z.string().min(1),
   isEstimateOrPlaceholder: z.boolean().optional(),
-  dataNote: z.string().optional(),
 });
 
 const expertiseItemSchema = z.object({

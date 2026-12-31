@@ -66,7 +66,7 @@ const rawPortfolioData: PortfolioData = {
     {
       value: "12-person",
       label: "Cross-functional team",
-      detail: "Backend, frontend, mobile, QA, hardware, and UI/UX across B2B and B2G.",
+      detail: "12 engineers across backend, frontend, mobile, QA, hardware, and UI/UX.",
     },
     {
       value: "100%",
@@ -100,28 +100,26 @@ const rawPortfolioData: PortfolioData = {
     {
       id: "smart-city",
       domain: "Smart City",
-      title: "Regional Command Centers & Citizen Apps",
+      title: "Command Center & Super App",
       clientContext:
         "Kabupaten Banggai (Sulawesi Tengah) & Kota Palembang (Sumatera Selatan)",
-      period: "2020 – Present",
       summary:
-        "Two regional command centers live for Banggai and Palembang, plus Banggai citizen apps released on the App Store and Play Store.",
-      stack: ["Flutter", "Dart", "GetX", "Node.js", "PostgreSQL", "App Store & Play Store"],
-      previewImage: "/images/projects/smart-city.svg",
+        "Banggai Command Center live for the whole regency and all OPD, with citizen apps on the App Store and Play Store; Palembang is in final development before go-live.",
+      previewImage: "/images/projects/smart-city.svg?v=6",
       previewAlt:
-        "Architectural diagram showing mobile citizen apps feeding into a regional command center dashboard and incident dispatch layer.",
+        "Smart city integration diagram: Citizen Mobile Apps, Rapid Responder Mobile App, Dinas Data, Badan Organisasi, and Sekretariat feeding into a central Command Center, which connects to Operator Desk and Bupati dan Pimpinan.",
       metrics: [
-        { value: "2 centers", label: "Banggai & Palembang" },
+        { value: "2 centers", label: "Banggai live · Palembang finalizing" },
+        { value: "Regency-wide", label: "Banggai citizens & all OPD" },
         { value: "100%", label: "Store release compliance" },
-        { value: "End-to-end", label: "Lead, backend & mobile" },
       ],
       context:
-        "Local government stakeholders needed unified situational visibility and direct mobile channels for citizen services and rapid response. Work spanned technical lead ownership across both command centers and full-lifecycle release of Banggai Digital Service and Banggai Rapid Responder — including government developer account registration on Google Play and Apple App Store.",
+        "Local government stakeholders needed unified situational visibility and direct mobile channels for citizen services and rapid response. Banggai Command Center has served regency-wide citizens and all OPD since 2024, starting as project manager in 2024 and moving into technical lead for development in 2025. Palembang began in Q3 2026 with technical lead, backend, and mobile ownership and is finalizing development before go-live. A third command center in Kabupaten Berau was scoped as a planning and study document only. Delivery covered web dashboard and backoffice for command-center and OPD operators, Rapid Responder web for field responders (police, fire, and others), an internal leadership dashboard for the Bupati and officials, Web Dukcapil for village and district data management, and the public Banggai Digital Service and Rapid Responder mobile apps, including government developer account registration on Google Play and Apple App Store. Palembang deliveries are web dashboard, web backoffice, Ampera Hub, and Rapid Responder mobile.",
       architectureDecisions: [
         {
-          title: "Unified lead across backend and mobile streams",
+          title: "Domain-based microservices for easier maintenance and scaling",
           detail:
-            "Coordinated API contracts and Flutter state management (GetX) directly so field apps and command center operators shared consistent incident schemas without handoff drift.",
+            "Split the backend into services by domain such as incident and dispatch, citizen services, OPD data, and dashboards so each service can be deployed, scaled, and maintained independently across the Command Center and mobile apps.",
         },
         {
           title: "Compliance-first store release workflow",
@@ -135,69 +133,63 @@ const rawPortfolioData: PortfolioData = {
         },
       ],
       outcome:
-        "Delivered both the Banggai Command Center and Palembang Command Center on schedule alongside published public apps (Banggai Digital Service on Android and iOS, Banggai Rapid Responder on Android).",
-      dataNote: "Dates per city are not itemized separately in the source CV; range reflects tenure covering both roles.",
+        "Banggai Command Center is live for the whole regency and all OPD, with Banggai Digital Service and Banggai Rapid Responder published on the App Store and Google Play. Palembang Command Center is in final development ahead of go-live, and the Berau engagement was completed as a planning study.",
     },
     {
       id: "enterprise-security",
       domain: "Enterprise Security",
       title: "One Stop Access, Visitor & ISO-Audited Systems",
       clientContext:
-        "Utility sites across Indonesia · Caliana Indonesia (PT Data Nusantara Adhikarya)",
-      period: "Feb 2024 – Present",
+        "Enterprise sites across Indonesia · Caliana Indonesia (PT Data Nusantara Adhikarya)",
       summary:
-        "Implemented AI-based visitor management, door access control, and surveillance systems across multiple sites in Indonesia, replacing manual guest logs with a digital check-in flow and an integrated gate system.",
-      stack: ["Node.js", "Fastify", "PostgreSQL", "Electron Kiosk", "Hardware SDKs", "ISO/IEC 27001"],
-      previewImage: "/images/projects/enterprise-security.svg",
+        "Implemented AI-based visitor management, door access control, and surveillance across enterprise sites in Bangka Belitung, Maluku, Kupang, and Dumai, replacing manual guest logs with a digital check-in and integrated gate workflow.",
+      previewImage: "/images/projects/enterprise-security.svg?v=3",
       previewAlt:
-        "Layered blueprint of an enterprise site access stack connecting badge printers, scanners, kiosks, access door control, and ISO audit logging.",
+        "Visitor journey flow: arrive at security post, register at kiosk, gate opens via LPR, access doors via Access Door or Face, face detected on CCTV, visitor exits.",
       metrics: [
-        { value: "Multi-site", label: "Utility deployments across Indonesia" },
-        { value: "100%", label: "ISO 9001 & 27001 compliance" },
-        { value: "Integrated", label: "Visitor, access & gate control" },
+        { value: "Multi-site", label: "Bangka Belitung · Maluku · Kupang · Dumai" },
+        { value: "50–100", label: "Visitors per day per site" },
+        { value: "5 min → <1 min", label: "Visitor registration · before → after" },
       ],
       context:
-        "Enterprise utility operators required tighter physical and digital control across visitor check-in, door access hardware, and surveillance — deployed across both on-premise and cloud environments. In parallel, the engineering organization needed formal process documentation and security controls ready for Guardian (ISO 9001) and Bureau Veritas (ISO/IEC 27001) external audits.",
+        "Enterprise operators required tighter physical and digital control across visitor check-in, door access hardware, and surveillance, deployed across both on-premise and cloud environments at sites in Bangka Belitung, Maluku, Kupang (4 sites), and RU Dumai. Typical site scale is 2 gates (in and out), at least 1 kiosk or mini kiosk, more than 10 CCTV cameras, more than 5 access doors, and 50–100 visitors per day.",
       architectureDecisions: [
         {
           title: "Hardware abstraction for site peripherals",
           detail:
-            "Standardized integration paths across webcams, thermal sensors, badge printers, kiosk devices, QR/barcode scanners, face recognition, and license plate recognition (LPR).",
+            "Standardized integration paths across CCTV cameras, access door locks, kiosk devices, mini kiosk devices, AI face recognition, AI license plate recognition, AI vehicle counting, AI OCR, and external webcams.",
         },
         {
           title: "Hybrid on-premise and cloud delivery model",
           detail:
-            "Designed deployments to accommodate restricted utility networks on-premise while preserving consistent backend workflows for cloud-connected facilities.",
+            "Designed deployments to accommodate restricted site networks on-premise while preserving consistent backend workflows for cloud-connected facilities.",
         },
         {
-          title: "Auditable SOPs built into engineering delivery",
+          title: "Operational SOPs and security controls built into delivery",
           detail:
-            "Authored SOPs, risk plans, backup procedures, and code review checkpoints aligned directly to ISO 9001 and ISO/IEC 27001 controls instead of treating audits as afterthoughts.",
+            "Built documented SOPs, backup procedures, code review checkpoints, and security hardening into every rollout so site teams could operate and recover systems reliably.",
         },
       ],
       outcome:
-        "Shipped up to four parallel client projects on time across four utility sites and passed both ISO 9001 (Guardian) and ISO/IEC 27001 (Bureau Veritas) audits at 100% compliance.",
-      dataNote: "Specific utility client names are confidential and omitted per CV.",
+        "Replaced manual guest books with a digital, centralized visitor registration flow that speeds up check-in and reduces queues at site gates. Receptionists can approve, reject, or block visits, while leadership and admins see real-time daily, weekly, monthly, and periodic visitor counts in an executive dashboard.",
     },
     {
       id: "industrial-ai",
       domain: "Industrial AI",
       title: "On-Premise AI Surveillance for Compliance Checks",
-      clientContext: "Wire manufacturer · On-premise factory deployment",
-      period: "Feb 2024 – Present",
+      clientContext: "Manufacturer · On-premise factory deployment",
       summary:
-        "Replaced manual factory-floor inspections with an on-site AI monitoring platform that turns live CCTV feeds into automated compliance checks, complete with alerts for non-compliance.",
-      stack: ["On-Premise Infra", "Live CCTV Feeds", "AI Compliance", "Docker", "Backend APIs"],
-      previewImage: "/images/projects/industrial-ai.svg",
+        "Replaced manual factory-floor inspections with an on-site AI monitoring platform that turns live CCTV feeds into automated compliance checks, with dashboard, speaker, and stack-light alerts.",
+      previewImage: "/images/projects/industrial-ai.svg?v=2",
       previewAlt:
-        "Cutaway schematic showing factory CCTV feeds entering an on-premise inference node, triggering compliance check events and operator alerts.",
+        "Factory floor flow: machine empty, wire coil placed, coil tied on three sides, label attached, coil lifted; missed or out-of-order steps trigger dashboard, speaker, and stack light alerts.",
       metrics: [
-        { value: "On-prem", label: "Zero external video egress" },
-        { value: "Live CCTV", label: "Automated compliance checks" },
-        { value: "Replaced", label: "Manual inspection workflow" },
+        { value: "1 / machine", label: "CCTV camera per machine" },
+        { value: "Q2 2026", label: "In production since" },
+        { value: "3 alerts", label: "Dashboard · speaker · stack light" },
       ],
       context:
-        "A wire manufacturer relied on manual inspection to verify floor compliance. Because plant video streams and operations needed to stay inside the local network, the solution had to run entirely on-premise while giving supervisors reliable, reviewable automated compliance signals.",
+        "A manufacturer relied on manual inspection to verify floor compliance. Because plant video streams and operations needed to stay inside the local network, the solution runs entirely on-premise with zero external video egress. Each machine has one CCTV camera feeding the on-site AI compliance pipeline. In production since Q2 2026, the platform monitors a five-step process and raises a live dashboard alert plus a physical speaker alarm on any missed or out-of-order step. Stack lights show yellow for a non-conformity and red when the application or a camera is offline.",
       architectureDecisions: [
         {
           title: "Fully on-premise processing boundary",
@@ -216,9 +208,7 @@ const rawPortfolioData: PortfolioData = {
         },
       ],
       outcome:
-        "Replaced manual floor inspection with a live on-premise AI surveillance platform integrated into daily compliance workflows.",
-      dataNote:
-        "Exact camera count, model accuracy, and inspection-time deltas are not stated in the CV and are intentionally left out.",
+        "Running in production since Q2 2026 on-premise, replacing manual floor inspection with live CCTV compliance checks and dashboard, speaker, and stack-light alerts.",
     },
   ],
   coreExpertise: [
@@ -294,7 +284,7 @@ const rawPortfolioData: PortfolioData = {
         highlights: [
           "Lead a 12-person cross-functional team (backend, frontend, mobile, QA, hardware, UI/UX) across B2B, B2G, and internal projects.",
           "Own client-facing delivery end to end: requirement gathering, architecture design and documentation, task breakdown, POC, UAT, and training from staff to director level.",
-          "Delivered up to 4 parallel projects on time across command centers, a One Stop Solution on 4 utility sites, and an on-premise AI surveillance platform for a wire manufacturer.",
+          "Delivered up to 4 parallel projects on time across command centers, a One Stop Solution on 4 enterprise sites, and an on-premise AI surveillance platform for a wire manufacturer.",
           "Represented Caliana at DTI-CX 2025 in Hangzhou, China to introduce products and explore partner opportunities.",
           "Led ISO 9001 (Guardian) and ISO/IEC 27001 (Bureau Veritas) audits to 100% compliance, authoring SOPs and process documentation.",
         ],
