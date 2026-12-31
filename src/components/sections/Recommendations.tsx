@@ -106,7 +106,7 @@ export function Recommendations() {
             Recommendations
           </h2>
           <p className="mt-3 text-base leading-relaxed text-[var(--muted)] sm:text-lg">
-            Verified endorsements from engineering leaders and collaborators.
+            Words from engineering leaders and collaborators who have worked with me.
           </p>
         </div>
 

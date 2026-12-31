@@ -248,55 +248,57 @@ export function ExperienceStack() {
                   −
                 </span>
               </summary>
-              <ul className="soft-card mt-3 divide-y divide-[var(--line)] px-4 text-sm text-[var(--fg)]" role="list">
-                {mobileApps.map((app) => (
-                  <li
-                    key={app.name}
-                    className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2.5"
-                  >
-                    <span className="min-w-0">
-                      <span className="block font-medium">{app.name}</span>
-                      <span className="block text-xs text-[var(--muted)]">
-                        {app.platforms}
-                        {app.context ? ` · ${app.context}` : ""}
-                      </span>
-                    </span>
-                    <span className="flex flex-wrap items-center gap-2">
-                      {app.links?.map((link) => {
-                        const label = link.store === "play" ? "Google Play" : "App Store";
-                        return (
-                          <a
-                            key={link.store}
-                            href={link.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`${app.name} on ${label}`}
-                            className="pressable inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--line)] px-3 text-xs font-semibold text-[var(--accent)] hover:border-[var(--accent)]"
-                          >
-                            {label}
-                            <svg
-                              aria-hidden="true"
-                              width="12"
-                              height="12"
-                              viewBox="0 0 12 12"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="1.5"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            >
-                              <path d="M4.5 2.5h5v5M9.5 2.5 3 9" />
-                            </svg>
-                          </a>
-                        );
-                      })}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">
+              <p className="mt-3 text-xs leading-relaxed text-[var(--muted)]">
                 Store links cover public releases and apps in store review. Additional client apps are private/internal and not listed on Google Play or the App Store.
               </p>
+              <div className="soft-card mt-2 px-4 text-sm text-[var(--fg)]">
+                <ul className="divide-y divide-[var(--line)]" role="list">
+                  {mobileApps.map((app) => (
+                    <li
+                      key={app.name}
+                      className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2.5"
+                    >
+                      <span className="min-w-0">
+                        <span className="block font-medium">{app.name}</span>
+                        <span className="block text-xs text-[var(--muted)]">
+                          {app.platforms}
+                          {app.context ? ` · ${app.context}` : ""}
+                        </span>
+                      </span>
+                      <span className="flex flex-wrap items-center gap-2">
+                        {app.links?.map((link) => {
+                          const label = link.store === "play" ? "Google Play" : "App Store";
+                          return (
+                            <a
+                              key={link.store}
+                              href={link.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`${app.name} on ${label}`}
+                              className="pressable inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--line)] px-3 text-xs font-semibold text-[var(--accent)] hover:border-[var(--accent)]"
+                            >
+                              {label}
+                              <svg
+                                aria-hidden="true"
+                                width="12"
+                                height="12"
+                                viewBox="0 0 12 12"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.5"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              >
+                                <path d="M4.5 2.5h5v5M9.5 2.5 3 9" />
+                              </svg>
+                            </a>
+                          );
+                        })}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </details>
 
             <div className="card-surface rounded-2xl p-5">

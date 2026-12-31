@@ -5,7 +5,6 @@ import { Hero } from "@/components/sections/Hero";
 import { Navbar } from "@/components/sections/Navbar";
 import { Recommendations } from "@/components/sections/Recommendations";
 import { SelectedWork } from "@/components/sections/SelectedWork";
-import { SkillsMarquee } from "@/components/sections/SkillsMarquee";
 import { BackToTop } from "@/components/ui/BackToTop";
 
 export default function HomePage() {
@@ -14,7 +13,6 @@ export default function HomePage() {
       <Navbar />
       <main>
         <Hero />
-        <SkillsMarquee />
         <SelectedWork />
         <CoreExpertise />
         <ExperienceStack />

@@ -12,6 +12,7 @@ export function Navbar() {
   const indicatorRef = useRef<HTMLSpanElement>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const pendingSectionRef = useRef<string | null>(null);
   const hasPlacedIndicatorRef = useRef(false);
   const reducedMotion = useReducedMotion();
 
@@ -128,12 +129,45 @@ export function Navbar() {
     return () => dialog.removeEventListener("click", handleBackdropClick);
   }, []);
 
+  // Anchor scroll is ignored while a modal dialog is still in the top layer; defer past close + focus restore.
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    const handleClose = () => {
+      const id = pendingSectionRef.current;
+      pendingSectionRef.current = null;
+      if (!id) return;
+      // Chrome cancels a smooth scroll started earlier while it finishes dialog close + focus restore.
+      window.setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({
+          behavior: reducedMotion ? "auto" : "smooth",
+          block: "start",
+        });
+      }, 50);
+    };
+
+    dialog.addEventListener("close", handleClose);
+    return () => dialog.removeEventListener("close", handleClose);
+  }, [reducedMotion]);
+
   const openMenu = () => {
     dialogRef.current?.showModal();
   };
 
   const closeMenu = () => {
     dialogRef.current?.close();
+  };
+
+  const handleMenuNavigate = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    id: string,
+  ) => {
+    event.preventDefault();
+    setActiveId(id);
+    pendingSectionRef.current = id;
+    window.history.pushState(null, "", `#${id}`);
+    closeMenu();
   };
 
   return (
@@ -258,10 +292,7 @@ export function Navbar() {
                   <li key={item.id}>
                     <a
                       href={`#${item.id}`}
-                      onClick={() => {
-                        setActiveId(item.id);
-                        closeMenu();
-                      }}
+                      onClick={(event) => handleMenuNavigate(event, item.id)}
                       aria-current={isActive ? "location" : undefined}
                       className={`flex min-h-[48px] items-center justify-between rounded-2xl px-4 text-lg font-medium transition-colors ${
                         isActive

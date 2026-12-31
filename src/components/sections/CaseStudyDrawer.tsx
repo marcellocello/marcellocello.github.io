@@ -10,14 +10,12 @@ interface CaseStudyDrawerProps {
   project: CaseStudy | null;
   sourceRect: DOMRect | null;
   onClose: () => void;
-  onSelectProject: (direction: "prev" | "next") => void;
 }
 
 export function CaseStudyDrawer({
   project,
   sourceRect,
   onClose,
-  onSelectProject,
 }: CaseStudyDrawerProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const reducedMotion = useReducedMotion();
@@ -193,18 +191,28 @@ export function CaseStudyDrawer({
                 <h3 className="font-display text-xl font-semibold text-[var(--fg)]">
                   Outcome
                 </h3>
-                <p className="max-w-[65ch] text-base leading-relaxed text-[var(--fg)] sm:text-lg">
-                  {project.outcome}
-                </p>
+                {project.outcome.map((paragraph) => (
+                  <p
+                    key={paragraph}
+                    className="max-w-[65ch] text-base leading-relaxed text-[var(--fg)] sm:text-lg"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
               </section>
 
               <section className="space-y-2 border-t border-[var(--line)] pt-6">
                 <h3 className="font-display text-xl font-semibold text-[var(--fg)]">
                   Context
                 </h3>
-                <p className="max-w-[65ch] text-base leading-relaxed text-[var(--fg)]">
-                  {project.context}
-                </p>
+                {project.context.map((paragraph) => (
+                  <p
+                    key={paragraph}
+                    className="max-w-[65ch] text-base leading-relaxed text-[var(--fg)]"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
               </section>
 
               <section className="space-y-4 border-t border-[var(--line)] pt-6">
@@ -234,22 +242,6 @@ export function CaseStudyDrawer({
               </section>
             </div>
 
-            <div className="card-footer flex items-center justify-between gap-3 px-6 py-4 sm:px-8">
-              <button
-                type="button"
-                onClick={() => onSelectProject("prev")}
-                className="btn-ghost pressable inline-flex min-h-[44px] items-center px-5 text-sm font-semibold"
-              >
-                Previous project
-              </button>
-              <button
-                type="button"
-                onClick={() => onSelectProject("next")}
-                className="btn-primary pressable inline-flex min-h-[44px] items-center px-5 text-sm font-semibold"
-              >
-                Next project
-              </button>
-            </div>
           </>
         )}
       </div>

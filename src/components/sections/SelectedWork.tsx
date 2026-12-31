@@ -89,20 +89,6 @@ export function SelectedWork() {
     }
   }, []);
 
-  const handleSelectProject = useCallback(
-    (direction: "prev" | "next") => {
-      if (activeIndex === null) return;
-      const delta = direction === "next" ? 1 : -1;
-      const nextIndex = (activeIndex + delta + projects.length) % projects.length;
-      const nextProject = projects[nextIndex];
-      lastTriggerIdRef.current = nextProject.id;
-      setCaseHash(nextProject.id);
-      setSourceRect(null);
-      setActiveIndex(nextIndex);
-    },
-    [activeIndex, projects],
-  );
-
   const movePreview = (event: React.PointerEvent<HTMLElement>) => {
     if (!canHover || reducedMotion || !previewRef.current) return;
     const x = Math.min(window.innerWidth - 340, event.clientX + 24);
@@ -203,9 +189,11 @@ export function SelectedWork() {
                     ))}
                   </dl>
 
-                  <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-[var(--fg)]">
-                    {project.summary}
-                  </p>
+                  <div className="mt-4 max-w-[60ch] space-y-2 text-base leading-relaxed text-[var(--fg)]">
+                    {project.summary.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                  </div>
                 </div>
 
                 <div className="card-footer flex items-center justify-end px-6 py-4">
@@ -218,16 +206,35 @@ export function SelectedWork() {
                     className="btn-ghost pressable inline-flex min-h-[44px] items-center gap-2 px-4 text-sm font-semibold"
                   >
                     <span>Open case study</span>
-                    <span aria-hidden="true">-&gt;</span>
+                    <svg
+                      aria-hidden="true"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transform-none motion-reduce:transition-none"
+                    >
+                      <path d="M2.5 8h11" />
+                      <path d="M9 3.5 13.5 8 9 12.5" />
+                    </svg>
                   </button>
                 </div>
 
                 {/* Readable fallback without JavaScript */}
                 <noscript>
                   <div className="card-footer space-y-3 p-6 text-sm text-[var(--fg)]">
-                    <p>
-                      <strong>Context:</strong> {project.context}
-                    </p>
+                    <div>
+                      <strong>Context:</strong>
+                      {project.context.map((paragraph) => (
+                        <p key={paragraph} className="mt-1">
+                          {paragraph}
+                        </p>
+                      ))}
+                    </div>
                     <div>
                       <strong>Architecture decisions:</strong>
                       <ul className="mt-1 list-disc space-y-1 pl-5">
@@ -238,9 +245,14 @@ export function SelectedWork() {
                         ))}
                       </ul>
                     </div>
-                    <p>
-                      <strong>Outcome:</strong> {project.outcome}
-                    </p>
+                    <div>
+                      <strong>Outcome:</strong>
+                      {project.outcome.map((paragraph) => (
+                        <p key={paragraph} className="mt-1">
+                          {paragraph}
+                        </p>
+                      ))}
+                    </div>
                   </div>
                 </noscript>
               </article>
@@ -279,7 +291,6 @@ export function SelectedWork() {
         project={activeIndex !== null ? projects[activeIndex] : null}
         sourceRect={sourceRect}
         onClose={handleClose}
-        onSelectProject={handleSelectProject}
       />
     </section>
   );

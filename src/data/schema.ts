@@ -21,11 +21,11 @@ const caseStudySchema = z.object({
   domain: z.string().min(1),
   title: z.string().min(1),
   clientContext: z.string().min(1),
-  summary: z.string().min(1),
+  summary: z.array(z.string().min(1)).min(1),
   previewImage: z.string().min(1),
   previewAlt: z.string().min(1),
   metrics: z.tuple([projectMetricSchema, projectMetricSchema, projectMetricSchema]),
-  context: z.string().min(1),
+  context: z.array(z.string().min(1)).min(1),
   architectureDecisions: z
     .array(
       z.object({
@@ -34,7 +34,7 @@ const caseStudySchema = z.object({
       }),
     )
     .min(2),
-  outcome: z.string().min(1),
+  outcome: z.array(z.string().min(1)).min(1),
   isEstimateOrPlaceholder: z.boolean().optional(),
 });
 
@@ -42,17 +42,6 @@ const expertiseItemSchema = z.object({
   id: z.enum(["architecture", "backend-security", "mobile-hardware", "leadership"]),
   title: z.string().min(1),
   summary: z.string().min(1),
-  layerNote: z.string().min(1),
-  proof: z.string().min(1),
-  nodes: z
-    .array(
-      z.object({
-        id: z.string().min(1),
-        label: z.string().min(1),
-        sublabel: z.string().min(1),
-      }),
-    )
-    .min(3),
 });
 
 const experienceRoleSchema = z.object({
@@ -120,7 +109,6 @@ export const portfolioSchema = z.object({
   }),
   navigation: z.array(navItemSchema).min(3),
   heroMetrics: z.tuple([metricSchema, metricSchema, metricSchema]),
-  skillsMarquee: z.array(z.string().min(1)).min(8),
   selectedWork: z.tuple([caseStudySchema, caseStudySchema, caseStudySchema]),
   coreExpertise: z.tuple([
     expertiseItemSchema,
